@@ -16,7 +16,7 @@ export const checkoutUrl = launched ? checkoutLink : '';
 export const supportEmail = 'support@framegrab.app';
 
 /** Fathom site ID. Empty keeps analytics off. */
-export const fathomSite = '';
+export const fathomSite = 'GMHTNXZD';
 
 /** Polar's customer portal, where buyers find their key and manage their Macs. */
 export const customerPortalUrl = 'https://polar.sh/cascadia-digital-inc/portal';
