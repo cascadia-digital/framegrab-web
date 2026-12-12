@@ -1,0 +1,13 @@
+---
+// A length of film rebate: sprocket holes, and an edge code printed along it.
+interface Props {
+    code?: string;
+    class?: string;
+}
+const { code, class: className } = Astro.props;
+---
+
+<div class:list={['bg-film', className]} aria-hidden="true">
+    <div class="sprockets"></div>
+    {code && <p class="edge truncate px-4 pb-1.5 text-[0.6875rem] font-medium text-safelight-dim sm:px-6">{code}</p>}
+</div>

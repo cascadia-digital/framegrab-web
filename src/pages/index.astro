@@ -1,0 +1,381 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import MarkedShot from '../components/MarkedShot.astro';
+import FilmStrip from '../components/FilmStrip.astro';
+import Sprockets from '../components/Sprockets.astro';
+import { shot, stills } from '../lib/shots';
+import {
+    downloadUrl, checkoutUrl, price, launchPrice, launchCode, launchEndsLabel, launchEnds,
+    trialDays, seats, minimumMacOS, usd,
+} from '../config';
+
+const strip = stills().slice(0, 6);
+const stillAlt = [
+    'Arms crossed, smiling',
+    'A big smile',
+    'Two thumbs up',
+    'A chef’s kiss',
+    'Hands on head, mind blown',
+    'A facepalm',
+].map((pose) => `${pose}: a still FrameGrab pulled from the video`);
+const lgtm = shot('lgtm.gif');
+const chefsKiss = shot('chefs-kiss.gif');
+
+const faq = [
+    {
+        q: 'How does the free trial work?',
+        a: `Download FrameGrab and use all of it for ${trialDays} days: detection, Pick Best, the loupe, GIFs and cut-outs. There's nothing to sign up for. After the trial, exporting and saving need a license. Your projects stay where they are.`,
+    },
+    {
+        q: 'Is it really a one-time purchase?',
+        a: `Yes. You pay once and get every future update. There's no subscription, and a license covers up to ${seats} Macs.`,
+    },
+    {
+        q: 'Do my videos get uploaded anywhere?',
+        a: 'No. FrameGrab reads your video on your Mac with Apple’s own Vision and AVFoundation frameworks. There are no uploads, no account and no API costs. The only time it goes online is a license check with Polar, our payment provider, at most once a day.',
+    },
+    {
+        q: 'Does it work offline?',
+        a: 'Yes. Everything runs on your Mac. If you’re offline for a while, your license keeps working for 14 days after its last check.',
+    },
+    {
+        q: 'How do I move my license to a new Mac?',
+        a: 'Open <strong>FrameGrab › Settings › License</strong> on the old Mac and choose <strong>Deactivate This Mac</strong>. That frees the seat, so you can enter your key on the new one.',
+    },
+    {
+        q: 'What do I need to run it?',
+        a: `${minimumMacOS}. It works best with videos where you’re on camera: talking-head recordings, pose sessions, streams and course videos.`,
+    },
+];
+---
+
+<Layout
+    title="FrameGrab: the best frames from your own videos, on your Mac"
+    description="Drop in a video and FrameGrab finds every held pose and expression, keeps the sharpest frame of each and picks the best. Make captioned GIFs and cut-outs. On-device, one-time price, 7-day free trial."
+>
+    {/* First viewport: the marked-up app. */}
+    <section class="mx-auto max-w-[1440px] px-5 pt-12 sm:px-8 lg:px-12 lg:pt-12" aria-labelledby="hero-heading">
+        <div class="grid items-center gap-12 py-8 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:py-20 lg:pl-6">
+            <div class="lg:col-span-7">
+                <h1 id="hero-heading" class="font-display text-[clamp(2.75rem,4.5vw,4.25rem)] leading-[0.92] font-extrabold tracking-[-0.01em] text-balance">
+                    Drop in a video. Get the frames worth keeping.
+                </h1>
+                <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <Button href={checkoutUrl} label="Buy FrameGrab" event="Buy" id="hero-buy" />
+                    <Button href={downloadUrl} label={`Download the ${trialDays}-day trial`} variant="secondary" icon="download" event="Download" />
+                </div>
+                <p class="edge mt-5 text-[0.6875rem] text-grey-soft">
+                    <span data-launch-only>{usd(launchPrice)} LAUNCH PRICE · </span><span data-launch-off>{usd(price)} · </span>ONE TIME · MACOS 14+
+                </p>
+            </div>
+            <figure class="w-full max-w-[30rem] lg:col-span-5 lg:col-start-8 lg:justify-self-end">
+                <div class="bg-film">
+                    <div class="sprockets" aria-hidden="true"></div>
+                    <div class="px-3 py-1 sm:px-3.5">
+                        <img src={chefsKiss.src} width={chefsKiss.width} height={chefsKiss.height} alt="A looping GIF of the subject kissing his fingertips and opening his hand, back and forth, captioned Chef's kiss." loading="eager" decoding="async" class="w-full rounded-[1.5px] bg-well" />
+                    </div>
+                    <p class="edge px-3.5 pt-1 text-[0.6875rem] sm:px-4"><span class="font-bold text-safelight">CHEFS-KISS.GIF</span> <span class="text-safelight-dim">· MADE IN FRAMEGRAB</span></p>
+                    <div class="sprockets" aria-hidden="true"></div>
+                </div>
+            </figure>
+        </div>
+
+        <MarkedShot
+            class="mt-6 lg:mt-4"
+            eager
+            vw={1344}
+            vh={673}
+            file="app-main.png"
+            alt="FrameGrab's contact sheet for a 3 minute 52 second video: 68 stills of held poses printed on film strips, with the twelve best circled in amber and numbered."
+            x={282}
+            y={0}
+            w={1060}
+            notes={[
+                { x: 16, y: 318, w: 240, text: 'the best twelve, picked for you', tilt: -2 },
+            ]}
+            arrows={[
+                { from: [200, 396], via: [350, 398], to: [468, 306] },
+            ]}
+        />
+    </section>
+
+    {/* The facts, printed along a strip of the stills it found. */}
+    <section class="mt-20 sm:mt-28" aria-label="What you get">
+        <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+            <FilmStrip stills={strip} alt={stillAlt} codes={['03A', '04A', '06A', '09A', '18A', '49A']} circled={[2, 4]} caption="Six stills FrameGrab pulled from one video." />
+            <ul class="edge mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-safelight-dim">
+                <li>ON-DEVICE</li>
+                <li>NO UPLOADS</li>
+                <li>NO ACCOUNT</li>
+                <li>ONE-TIME PURCHASE</li>
+                <li>{trialDays}-DAY FREE TRIAL</li>
+                <li>{minimumMacOS.toUpperCase()}</li>
+            </ul>
+        </div>
+    </section>
+
+    <div id="features" class="scroll-mt-6">
+        {/* Pick Best and the loupe */}
+        <section class="mx-auto max-w-[1440px] px-5 pt-28 sm:px-8 sm:pt-36 lg:px-12" aria-labelledby="pick-heading">
+            <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
+                <h2 id="pick-heading" class="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[0.95] font-extrabold text-balance lg:col-span-5">
+                    Pick Best does the first pass. The loupe does the last.
+                </h2>
+                <div class="max-w-[38rem] space-y-4 text-[1.0625rem] leading-relaxed text-grey-soft lg:col-span-6 lg:col-start-7 lg:pt-2">
+                    <p>A four-minute pose video can give you sixty-odd stills. Pick Best looks at every one with Apple’s Vision: sharp faces, open eyes, good composition, gestures like a thumbs-up or arms crossed. It drops the near-duplicates and circles your strongest twelve.</p>
+                    <p>Press Space on any still to open the loupe. Step through the neighbouring frames one at a time with the arrow keys, see how sharp each one is, and let <span class="text-paper">Find Sharpest</span> jump to the crispest frame nearby. Whatever you choose is what gets exported, at full resolution.</p>
+                </div>
+            </div>
+
+            <MarkedShot
+                class="mt-14"
+                vw={1344}
+                vh={700}
+                file="app-loupe.png"
+                phone={{ x: 90, y: 455, w: 860, h: 170 }}
+                alt="The loupe open over a still: a large frame of the subject shrugging, a strip of the eleven neighbouring frames below it with the sharpest, four frames later, marked, and a Find Sharpest button."
+                x={284}
+                y={0}
+                w={1060}
+                rings={[{ cx: 774, cy: 502, rx: 40, ry: 44, seed: 3 }, { cx: 199, cy: 606, rx: 48, ry: 16, seed: 5 }]}
+                notes={[
+                    { x: 0, y: 360, w: 250, text: 'one frame at a time, with the arrow keys', tilt: -3 },
+                    { x: 0, y: 560, w: 250, text: 'Find Sharpest jumps to the crisp one', tilt: -2 },
+                ]}
+                arrows={[
+                    { from: [180, 420], via: [300, 470], to: [408, 512] },
+                    { from: [240, 640], via: [340, 690], to: [436, 650] },
+                ]}
+            />
+        </section>
+
+        {/* GIFs */}
+        <section class="mx-auto max-w-[1440px] px-5 pt-28 sm:px-8 sm:pt-40 lg:px-12" aria-labelledby="gif-heading">
+            <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <div class="lg:col-span-5">
+                    <h2 id="gif-heading" class="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[0.95] font-extrabold text-balance">
+                        Your reaction, as a GIF, with a caption.
+                    </h2>
+                    <div class="mt-6 max-w-[34rem] space-y-4 text-[1.0625rem] leading-relaxed text-grey-soft">
+                        <p>Turn any still into a short GIF. The range starts just before the pose, so you see the move into it. Crop to square, 4:3 or 16:9 around you, add a boomerang, and write a caption. FrameGrab even suggests one from the reaction it sees.</p>
+                        <p>Captions come in Meme, Label and Subtitle styles, or your own. Size presets keep the file small enough for Slack, Discord or X.</p>
+                    </div>
+                </div>
+                <figure class="lg:col-span-6 lg:col-start-7">
+                    <div class="bg-film">
+                        <div class="sprockets" aria-hidden="true"></div>
+                        <div class="px-3 py-1 sm:px-3.5">
+                            <img src={lgtm.src} width={lgtm.width} height={lgtm.height} alt="A looping GIF of the subject giving two thumbs up, captioned LGTM." loading="lazy" decoding="async" class="w-full rounded-[1.5px] bg-well" />
+                        </div>
+                        <p class="edge px-3.5 pt-1 text-[0.6875rem] sm:px-4"><span class="font-bold text-safelight">LGTM.GIF</span> <span class="text-safelight-dim">· MADE IN FRAMEGRAB</span></p>
+                        <div class="sprockets" aria-hidden="true"></div>
+                    </div>
+                </figure>
+            </div>
+
+            <MarkedShot
+                class="mt-16 sm:mt-20"
+                vw={1344}
+                vh={720}
+                file="app-gif.png"
+                phone={{ x: 240, y: 400, w: 500, h: 225 }}
+                alt="The Make GIF editor: a preview with an LGTM caption, a range picked on a film strip, size and frame choices, a caption field with a suggested caption, and a note that the GIF is kept under 5 MB."
+                x={0}
+                y={0}
+                w={1060}
+                rings={[{ cx: 398, cy: 512, rx: 56, ry: 14, seed: 2 }, { cx: 404, cy: 603, rx: 126, ry: 14, seed: 6 }]}
+                notes={[
+                    { x: 1090, y: 470, w: 250, text: 'a caption it suggests for you', tilt: -3 },
+                    { x: 1090, y: 600, w: 250, text: 'small enough for Slack', tilt: -2 },
+                ]}
+                arrows={[
+                    { from: [1084, 508], via: [780, 552], to: [496, 545] },
+                    { from: [1090, 650], via: [820, 690], to: [572, 640] },
+                ]}
+            />
+        </section>
+
+        {/* Remove Background */}
+        <section class="mx-auto max-w-[1440px] px-5 pt-28 sm:px-8 sm:pt-40 lg:px-12" aria-labelledby="cutout-heading">
+            <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
+                <h2 id="cutout-heading" class="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[0.95] font-extrabold text-balance lg:col-span-5">
+                    Lift yourself out of the shot.
+                </h2>
+                <div class="max-w-[38rem] space-y-4 text-[1.0625rem] leading-relaxed text-grey-soft lg:col-span-6 lg:col-start-7 lg:pt-2">
+                    <p>Remove Background cuts you out of any still, on your Mac, with clean edges that pull the window glow off your hair and shoulders. Check the edges against a dark or light backdrop, crop to you, then copy it straight into your thumbnail or save a transparent PNG.</p>
+                    <p>Got a few to do? Select several stills and cut them all out in one go.</p>
+                </div>
+            </div>
+
+            <MarkedShot
+                class="mt-14"
+                vw={1344}
+                vh={720}
+                file="app-cutout.png"
+                phone={{ x: 120, y: 400, w: 780, h: 225 }}
+                alt="The Remove Background editor: the subject giving two thumbs up, cut out over a dark checkerboard, with Clean edges and Crop to subject switched on, and Copy and Save PNG buttons."
+                x={284}
+                y={0}
+                w={1060}
+                rings={[{ cx: 360, cy: 486, rx: 170, ry: 20, seed: 4 }, { cx: 752, cy: 573, rx: 30, ry: 16, seed: 1 }]}
+                notes={[
+                    { x: 0, y: 420, w: 250, text: 'clean edges, even in the hair', tilt: -3 },
+                    { x: 0, y: 590, w: 250, text: 'copy it right into your thumbnail', tilt: -2 },
+                ]}
+                arrows={[
+                    { from: [200, 470], via: [330, 520], to: [470, 516] },
+                    { from: [254, 640], via: [700, 740], to: [1074, 632] },
+                ]}
+            />
+        </section>
+
+        {/* Grab This Frame, projects, export */}
+        <section class="mx-auto max-w-[1440px] px-5 pt-28 sm:px-8 sm:pt-40 lg:px-12" aria-labelledby="player-heading">
+            <div class="grid gap-12 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                    <h2 id="player-heading" class="font-display text-[clamp(2rem,3vw,3rem)] leading-[0.95] font-extrabold text-balance">
+                        Still want a frame it didn’t pick? Grab it.
+                    </h2>
+                    <p class="mt-6 text-[1.0625rem] leading-relaxed text-grey-soft">Open the player, scrub to the moment, and Grab This Frame adds it to the sheet. Every still is marked along the timeline, so you can jump straight to one.</p>
+                    <dl class="mt-10 space-y-6 border-t border-hairline pt-8">
+                        <div>
+                            <dt class="font-display text-xl font-bold text-paper">A library of projects</dt>
+                            <dd class="mt-1 text-grey-soft">Every video becomes a project. Reopen one and its stills are there instantly, with no re-analysing.</dd>
+                        </div>
+                        <div>
+                            <dt class="font-display text-xl font-bold text-paper">Export at full resolution</dt>
+                            <dd class="mt-1 text-grey-soft">PNG or JPEG, straight from the original video, with a contact sheet of the lot if you want one.</dd>
+                        </div>
+                    </dl>
+                </div>
+                <div class="lg:col-span-8">
+                    <MarkedShot
+                        vw={1000}
+                        vh={520}
+                        file="app-player.png"
+                phone={{ x: 160, y: 405, w: 840, h: 220 }}
+                        alt="The player open under the contact sheet: the video paused at 0:22.70 on still 06A, a Grab This Frame button, and a timeline marked with every still."
+                        x={0}
+                        y={0}
+                        w={820}
+                        rings={[{ cx: 510, cy: 508, rx: 66, ry: 19, seed: 2 }]}
+                        notes={[{ x: 842, y: 330, w: 158, text: 'any frame you like, one key away', size: 26, tilt: -3 }]}
+                        arrows={[{ from: [850, 420], via: [700, 470], to: [482, 424] }]}
+                    />
+                </div>
+            </div>
+        </section>
+
+        {/* Private, on-device, and the AI angle */}
+        <section class="mt-28 bg-table sm:mt-40" aria-labelledby="private-heading">
+            <Sprockets />
+            <div class="mx-auto grid max-w-[1440px] gap-14 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-12 lg:px-12">
+                <div class="lg:col-span-5">
+                    <h2 id="private-heading" class="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[0.95] font-extrabold text-balance">
+                        Your footage never leaves your Mac.
+                    </h2>
+                    <div class="mt-6 max-w-[34rem] space-y-4 text-[1.0625rem] leading-relaxed text-grey-soft">
+                        <p>Everything FrameGrab does, it does with Apple’s own frameworks, Vision and AVFoundation, right on your Mac. There are no uploads, no account to make and no AI credits to buy.</p>
+                        <p>The one thing it sends anywhere is a license check with Polar, at most once a day. If you’re offline, your license keeps working for 14 days.</p>
+                    </div>
+                </div>
+
+                <div class="min-w-0 lg:col-span-6 lg:col-start-7">
+                    <h3 class="font-display text-2xl font-bold">And if you work with an AI assistant…</h3>
+                    <p class="mt-3 max-w-[36rem] text-[1.0625rem] leading-relaxed text-grey-soft">
+                        FrameGrab has a built-in MCP server and a <code class="edge text-[0.92em] text-paper">framegrab</code> command-line tool. Ask Claude, in plain words, for the moments you want. It can analyse the video, look at the contact sheet and the stills itself, and export the right ones or make the GIF, using the same projects as the app.
+                    </p>
+                    <figure class="mt-8 overflow-hidden rounded-[12px] bg-film ring-1 ring-rule/80">
+                        <figcaption class="flex items-center justify-between border-b border-hairline px-4 py-2.5">
+                            <span class="group-label text-grey-soft">Example</span>
+                            <span class="edge text-[0.6875rem] text-safelight-dim">FRAMEGRAB MCP</span>
+                        </figcaption>
+                        <div class="space-y-4 px-4 py-5 text-base sm:px-5">
+                            <p class="relative w-fit max-w-full">
+                                <span class="text-grey-soft">You: </span><span class="text-paper">Find the moments where I look surprised in yesterday’s recording, and export the three best.</span>
+                            </p>
+                            <ul class="edge space-y-1.5 text-[0.78rem] text-grey-soft">
+                                <li><span class="text-safelight">analyse_video</span> · 63 stills</li>
+                                <li><span class="text-safelight">contact_sheet</span> · looking…</li>
+                                <li><span class="text-safelight">export_stills</span> · 21A, 34A, 52A</li>
+                            </ul>
+                            <p><span class="text-grey-soft">Claude: </span><span class="text-paper">Done. I found three stills where your eyebrows are up and your mouth is open, and exported them.</span></p>
+                        </div>
+                        <div class="border-t border-hairline px-4 py-3 sm:px-5">
+                            <p class="edge overflow-x-auto text-[0.78rem] whitespace-nowrap text-paper"><span class="text-grey-soft">$</span> framegrab stills talk.mov -o stills --best 12</p>
+                        </div>
+                    </figure>
+                    <p class="mt-3 text-sm text-grey-soft">An illustration of a session. The tools are real; the video, the frames and the wording are made up.</p>
+                </div>
+            </div>
+            <Sprockets />
+        </section>
+    </div>
+
+    {/* Pricing */}
+    <section id="pricing" class="mx-auto max-w-[1440px] scroll-mt-6 px-5 pt-28 sm:px-8 sm:pt-36 lg:px-12" aria-labelledby="pricing-heading">
+        <div class="mx-auto max-w-5xl">
+            <div class="bg-film">
+                <Sprockets code={`FRAMEGRAB · ONE LICENSE · ${seats} MACS · LIFETIME UPDATES`} />
+                <div class="grid gap-10 bg-table px-6 py-10 sm:px-10 sm:py-14 md:grid-cols-[1.1fr_1fr] md:gap-14">
+                    <div>
+                        <h2 id="pricing-heading" class="font-display text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[0.95] font-extrabold text-balance">Pay once. Keep it.</h2>
+                        <div class="mt-8">
+                            <p data-launch-only class="group-label text-safelight">Launch price{launchEnds && <> until {launchEndsLabel}</>}</p>
+                            <p data-launch-only class="mt-2 flex items-baseline gap-4">
+                                <span class="font-display text-[5.5rem] leading-[0.85] font-extrabold">{usd(launchPrice)}</span>
+                                <span class="font-display text-3xl font-bold text-grey-soft"><s aria-hidden="true">{usd(price)}</s><span class="sr-only">, usually {usd(price)}</span></span>
+                                <span class="text-sm text-grey-soft">USD, once</span>
+                            </p>
+                            <p data-launch-only class="mt-3 text-base text-grey-soft">
+                                {launchCode ? <>Use code <code class="edge rounded-[7px] bg-film px-1.5 py-0.5 font-bold text-paper">{launchCode}</code> at checkout.</> : <>The {usd(launchPrice)} price is applied for you at checkout.</>}
+                            </p>
+                            <p data-launch-off class="flex items-baseline gap-4">
+                                <span class="font-display text-[5.5rem] leading-[0.85] font-extrabold">{usd(price)}</span>
+                                <span class="text-sm text-grey-soft">USD, once</span>
+                            </p>
+                        </div>
+                        <ul class="mt-8 space-y-2.5 text-[1.0625rem] text-paper">
+                            <li class="flex gap-3"><svg class="mt-1 size-4 shrink-0 text-grey" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>Every feature, every future update</li>
+                            <li class="flex gap-3"><svg class="mt-1 size-4 shrink-0 text-grey" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>Use it on up to {seats} Macs</li>
+                            <li class="flex gap-3"><svg class="mt-1 size-4 shrink-0 text-grey" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>No subscription, no account, no credits</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col justify-between gap-8 md:border-l md:border-hairline md:pl-14">
+                        <div>
+                            <p class="font-display text-2xl font-bold">Try it free for {trialDays} days</p>
+                            <p class="mt-3 leading-relaxed text-grey-soft">The trial has every feature, with nothing to sign up for. When it ends, exporting and saving need a license. Your projects wait for you.</p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <span data-launch-only><Button href={checkoutUrl} label={`Buy FrameGrab, ${usd(launchPrice)}`} event="Buy" class="w-full" /></span>
+                            <span data-launch-off><Button href={checkoutUrl} label={`Buy FrameGrab, ${usd(price)}`} event="Buy" class="w-full" /></span>
+                            <Button href={downloadUrl} label={`Download the ${trialDays}-day trial`} variant="secondary" icon="download" event="Download" class="w-full" />
+                            <p class="text-sm text-grey-soft">{minimumMacOS}. If it isn’t right for you, <a href="/refunds" class="focus-ring rounded underline decoration-grey/50 underline-offset-3 hover:text-paper">I’ll refund you</a>.</p>
+                        </div>
+                    </div>
+                </div>
+                <Sprockets />
+            </div>
+        </div>
+    </section>
+
+    {/* FAQ */}
+    <section class="mx-auto max-w-3xl px-5 pt-28 pb-24 sm:px-8 sm:pt-36" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-display text-[clamp(2rem,3vw,2.75rem)] leading-[0.95] font-extrabold">Questions</h2>
+        <div class="mt-8 divide-y divide-hairline border-y border-hairline">
+            {faq.map(({ q, a }) => (
+                <details class="group">
+                    <summary class="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                        {q}
+                        <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-grey transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
+                            <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                        </svg>
+                    </summary>
+                    <p class="-mt-1 max-w-[62ch] pb-6 leading-relaxed text-grey-soft [&_strong]:font-semibold [&_strong]:text-paper" set:html={a} />
+                </details>
+            ))}
+        </div>
+        <p class="mt-6 text-grey-soft">Something else? <a href="/support" class="focus-ring rounded text-paper underline decoration-grey/50 underline-offset-3 hover:decoration-paper">See support</a>.</p>
+    </section>
+</Layout>

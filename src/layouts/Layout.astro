@@ -1,0 +1,117 @@
+---
+import '../styles/global.css';
+import Button from '../components/Button.astro';
+import Sprockets from '../components/Sprockets.astro';
+import SupportEmail from '../components/SupportEmail.astro';
+import { fathomSite, downloadUrl, launchOn, launchEnds, minimumMacOS } from '../config';
+
+interface Props {
+    title: string;
+    description: string;
+    /** Pages like 404 and thanks shouldn't be indexed. */
+    noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+// New filename whenever the image changes, so cached link previews refresh.
+const ogImage = new URL('/og.png', Astro.site);
+const ogAlt = 'FrameGrab: a contact sheet of held poses from a video, with the best frames circled in amber grease pencil. Drop in a video, get the frames worth keeping.';
+const year = new Date().getFullYear();
+const nav = [
+    { href: '/#features', label: 'Features', wide: true },
+    { href: '/#pricing', label: 'Pricing' },
+    { href: '/changelog', label: 'Changelog', wide: true },
+];
+---
+
+<!doctype html>
+<html lang="en" data-launch={launchOn ? 'on' : 'off'}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        {noindex && <meta name="robots" content="noindex" />}
+        <meta name="theme-color" content="#0b0a09" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="FrameGrab" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content={ogAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+        <meta name="twitter:image:alt" content={ogAlt} />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <script is:inline define:vars={{ end: launchOn ? launchEnds : null }}>
+            // Before paint: drop launch pricing if this build outlived its end date,
+            // so an old deploy never shows an expired price.
+            try { if (end && Date.now() >= Date.parse(end)) document.documentElement.setAttribute('data-launch', 'off'); } catch (_) {}
+        </script>
+        {fathomSite && <script src="https://cdn.usefathom.com/script.js" data-site={fathomSite} defer></script>}
+        {fathomSite && (
+            <script is:inline>
+                // Count clicks on links marked data-fathom-event. It never stops or delays the link,
+                // and does nothing when Fathom isn't loaded (blocked, or analytics off).
+                document.addEventListener('click', function (e) {
+                    var link = e.target instanceof Element && e.target.closest('[data-fathom-event]');
+                    if (!link) return;
+                    try {
+                        if (window.fathom && typeof window.fathom.trackEvent === 'function') {
+                            window.fathom.trackEvent(link.getAttribute('data-fathom-event'));
+                        }
+                    } catch (_) {}
+                });
+            </script>
+        )}
+    </head>
+    <body class="min-h-screen bg-base font-sans text-paper antialiased">
+        <a href="#main" class="focus-ring sr-only rounded-[7px] bg-raised px-3 py-2 text-sm focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50">Skip to content</a>
+
+        <header class="relative z-10 mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 pt-5 sm:px-8 lg:px-12 lg:pt-6">
+            <a href="/" class="focus-ring rounded-[7px] font-display text-[1.6rem] leading-none font-extrabold tracking-[-0.01em]">FrameGrab</a>
+            <nav aria-label="Main" class="flex items-center gap-5 text-sm font-medium text-grey-soft sm:gap-7">
+                {nav.map(({ href, label, wide }) => (
+                    <a href={href} class:list={['focus-ring rounded px-0.5 transition-colors hover:text-paper', wide && 'hidden sm:inline']}>{label}</a>
+                ))}
+                <Button href={downloadUrl} label="Download" variant="secondary" size="sm" event="Download" />
+            </nav>
+        </header>
+
+        <main id="main">
+            <slot />
+        </main>
+
+        <footer class="mt-8">
+            <Sprockets code={`FRAMEGRAB  ·  ${minimumMacOS.toUpperCase()}  ·  ON-DEVICE  ·  ${year}`} />
+            <div class="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 pt-10 pb-14 text-sm text-grey-soft sm:px-8 lg:flex-row lg:items-start lg:justify-between lg:px-12">
+                <div>
+                    <p class="font-display text-2xl leading-none font-extrabold text-paper">FrameGrab</p>
+                    <p class="mt-2 max-w-xs">The best frames from your own footage, on your Mac.</p>
+                </div>
+                <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2">
+                    <a href="/support" class="focus-ring rounded hover:text-paper">Support</a>
+                    <a href="/changelog" class="focus-ring rounded hover:text-paper">Changelog</a>
+                    <a href="/privacy" class="focus-ring rounded hover:text-paper">Privacy</a>
+                    <a href="/terms" class="focus-ring rounded hover:text-paper">Terms</a>
+                    <a href="/refunds" class="focus-ring rounded hover:text-paper">Refunds</a>
+                </nav>
+                <div class="lg:text-right">
+                    <p><SupportEmail class="focus-ring rounded hover:text-paper" /></p>
+                    <p class="mt-1">© {year} <a href="https://cascadia.digital" class="focus-ring rounded hover:text-paper">Cascadia Digital Inc.</a></p>
+                </div>
+            </div>
+        </footer>
+
+    </body>
+</html>

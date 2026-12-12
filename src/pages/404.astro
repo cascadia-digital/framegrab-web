@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Sprockets from '../components/Sprockets.astro';
+---
+
+<Layout title="Page not found · FrameGrab" description="This page isn't here." noindex>
+    <section class="mx-auto max-w-2xl px-5 pt-20 pb-28 text-center sm:px-8 sm:pt-28">
+        <h1 class="font-display text-5xl leading-[0.95] font-extrabold sm:text-6xl">Nothing on this frame</h1>
+        <p class="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed text-grey-soft">This page has gone missing from the reel. It may have moved.</p>
+
+        {/* A short film leader of bare frames: the app's empty state. */}
+        <div class="mx-auto mt-12 max-w-md bg-film" aria-hidden="true">
+            <Sprockets />
+            <div class="grid grid-cols-3 gap-2 px-3 py-1">
+                {['01A', '02A', '03A'].map((code) => (
+                    <div>
+                        <div class="aspect-video rounded-[1.5px] bg-well ring-1 ring-hairline ring-inset"></div>
+                        <p class="edge mt-1.5 text-left text-[0.6875rem] font-bold text-safelight-dim">{code}</p>
+                    </div>
+                ))}
+            </div>
+            <Sprockets />
+        </div>
+
+        <div class="mt-12">
+            <a href="/" class="focus-ring inline-flex h-12 items-center rounded-[7px] bg-raised px-5 font-semibold text-paper ring-1 ring-rule ring-inset hover:bg-raised-hover">Back to FrameGrab</a>
+        </div>
+    </section>
+</Layout>

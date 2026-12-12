@@ -1,0 +1,179 @@
+---
+// A real FrameGrab screen marked up like an editor's proof: grease-pencil notes and arrows
+// around it (wide screens), rings on it (every screen). Notes become a short list on phones,
+// so a mark never covers the picture.
+//
+// Coordinates: the figure is a vw × vh box. The shot sits at (x, y), w wide, its height from the image.
+// Notes and arrows use figure units. Rings use shot units (0–1000 across the shot) so they stay
+// on what they circle when the layout changes.
+import Shot from './Shot.astro';
+import { shot as resolve } from '../lib/shots';
+import { ring, arrow } from '../lib/marks';
+
+type Pt = [number, number];
+interface Note { x: number; y: number; w: number; text: string; size?: number; align?: 'left' | 'right' | 'center'; tilt?: number }
+interface Arrow { from: Pt; via: Pt; to: Pt }
+interface Ring { cx: number; cy: number; rx: number; ry: number; seed?: number }
+
+interface Props {
+    vw: number;
+    vh: number;
+    file: string;
+    alt: string;
+    x: number;
+    y: number;
+    w: number;
+    notes?: Note[];
+    arrows?: Arrow[];
+    rings?: Ring[];
+    eager?: boolean;
+    sizes?: string;
+    glow?: boolean;
+    /** On phones, show only this region of the shot (shot units, 0–1000 across), zoomed to the column width. */
+    phone?: { x: number; y: number; w: number; h: number };
+    /** Crop the shot to this fraction of its height (from the top). */
+    crop?: number;
+    class?: string;
+}
+
+const { vw, vh, file, alt, x, y, w, notes = [], arrows = [], rings = [], eager = false, glow = true, crop = 1, phone, class: className } = Astro.props;
+const img = resolve(file);
+const shotH = 1000 * (img.height / img.width) * crop; // shot units
+const pct = (n: number, of: number) => `${(n / of) * 100}%`;
+const sizes = Astro.props.sizes ?? `(min-width: 1440px) ${Math.round((w / vw) * 1344)}px, (min-width: 768px) ${Math.round((w / vw) * 100)}vw, 100vw`;
+const drawnArrows = arrows.map((a) => arrow(a.from, a.via, a.to));
+const drawnRings = rings.map((r, i) => ring(r.cx, r.cy, r.rx, r.ry, r.seed ?? i + 1));
+// On phones the arrows are gone, so each note and its ring share a number. Only when they pair up one to one.
+const numbered = rings.length > 0 && rings.length === notes.length;
+const phoneStyle = phone
+    ? `--pa:${phone.w} / ${phone.h};--pw:${(1000 / phone.w) * 100}%;--px:${(-phone.x / phone.w) * 100}%;--py:${(-phone.y / phone.h) * 100}%`
+    : undefined;
+---
+
+<figure class:list={['marked', className]} style={`--ar:${vw} / ${vh}`}>
+    <div class:list={['marked-shot', glow && 'lightbox-glow']} style={`--sx:${pct(x, vw)};--sy:${pct(y, vh)};--sw:${pct(w, vw)}`}>
+        <div class:list={['phone-crop', phone && 'has-crop']} style={phoneStyle}>
+            <div class="phone-crop-inner">
+                <div class="relative overflow-hidden rounded-[12px]" style={crop < 1 ? `aspect-ratio: 1000 / ${shotH}` : undefined}>
+                    <Shot file={file} alt={alt} eager={eager} sizes={sizes} imgClass={crop < 1 ? 'app-window !rounded-none' : 'app-window'} />
+                </div>
+                {crop < 1 && <div class="pointer-events-none absolute inset-0 rounded-[12px] shadow-[0_0_0_1px_#2a231c,0_16px_28px_rgb(0_0_0/0.55),0_40px_100px_-20px_rgb(0_0_0/0.8)]" aria-hidden="true"></div>}
+                {rings.length > 0 && (
+                    <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox={`0 0 1000 ${shotH}`} aria-hidden="true">
+                        {drawnRings.map((r) => (
+                            <g fill="none" stroke="var(--color-safelight)" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="mark-stroke" d={r.heavy} pathLength="1" stroke-width="3.2" filter="drop-shadow(0 1px 1.5px rgb(0 0 0 / .55))" />
+                                <path class="mark-stroke" d={r.faint} pathLength="1" stroke-width="1.6" opacity="0.4" />
+                            </g>
+                        ))}
+                    </svg>
+                )}
+                {numbered && rings.map((r, i) => (
+                    <span class="ring-number" style={`left:${pct(r.cx - r.rx * 0.92, 1000)};top:${pct(r.cy - r.ry * 0.7, shotH)}`} aria-hidden="true">{i + 1}</span>
+                ))}
+            </div>
+        </div>
+    </div>
+
+    {(notes.length > 0 || arrows.length > 0) && (
+        <div class="marked-overlay" aria-hidden={notes.length === 0 ? 'true' : undefined}>
+            <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" viewBox={`0 0 ${vw} ${vh}`} aria-hidden="true">
+                {drawnArrows.map((a, i) => (
+                    <g fill="none" stroke="var(--color-safelight)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="mark-stroke" d={a.shaft} pathLength="1" />
+                        <path class="mark-stroke" d={a.head} pathLength="1" />
+                    </g>
+                ))}
+            </svg>
+            {notes.map((n) => (
+                <p
+                    class="mark-note"
+                    style={`left:${pct(n.x, vw)};top:${pct(n.y, vh)};width:${pct(n.w, vw)};font-size:${((n.size ?? 30) / vw) * 100}cqw;text-align:${n.align ?? 'left'};transform:rotate(${n.tilt ?? -2}deg)`}
+                >{n.text}</p>
+            ))}
+        </div>
+    )}
+
+    {notes.length > 0 && (
+        <ul class="marked-list">
+            {notes.map((n, i) => <li>{numbered && <span class="list-number" aria-hidden="true">{i + 1}</span>}{n.text}</li>)}
+        </ul>
+    )}
+    <slot />
+</figure>
+
+<style>
+    .marked {
+        position: relative;
+        container-type: inline-size;
+    }
+    .marked-shot { position: relative; }
+    .marked-overlay { display: none; }
+    .mark-note {
+        position: absolute;
+        margin: 0;
+        font-family: var(--font-hand);
+        font-weight: 700;
+        line-height: 1.02;
+        color: var(--color-safelight);
+        text-wrap: balance;
+        transform-origin: left top;
+        text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+    }
+    .phone-crop { position: relative; }
+    .phone-crop-inner { position: relative; }
+    .phone-crop.has-crop {
+        aspect-ratio: var(--pa);
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 0 0 1px #2a231c;
+    }
+    .phone-crop.has-crop .phone-crop-inner {
+        position: absolute;
+        width: var(--pw);
+        left: var(--px);
+        top: var(--py);
+    }
+    .ring-number, .list-number {
+        display: inline-grid;
+        place-items: center;
+        width: 1.35rem;
+        height: 1.35rem;
+        border-radius: 999px;
+        background: var(--color-safelight);
+        color: #0b0a08;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    .ring-number {
+        position: absolute;
+        transform: translate(-85%, -75%);
+        width: 1.15rem;
+        height: 1.15rem;
+        font-size: 0.6875rem;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+    }
+    .list-number { margin-right: 0.55rem; vertical-align: 0.2em; }
+    .marked-list {
+        margin-top: 1.25rem;
+        display: grid;
+        gap: 0.35rem;
+        font-family: var(--font-hand);
+        font-weight: 700;
+        font-size: 1.45rem;
+        line-height: 1.1;
+        color: var(--color-safelight);
+    }
+
+    @media (min-width: 768px) {
+        .marked { aspect-ratio: var(--ar); }
+        .marked-shot { position: absolute; left: var(--sx); top: var(--sy); width: var(--sw); }
+        .marked-overlay { display: block; position: absolute; inset: 0; pointer-events: none; }
+        .marked-list { display: none; }
+        .ring-number { display: none; }
+        .phone-crop.has-crop { aspect-ratio: auto; overflow: visible; border-radius: 0; box-shadow: none; }
+        .phone-crop.has-crop .phone-crop-inner { position: relative; width: 100%; left: 0; top: 0; }
+    }
+</style>

@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T04:53:43+00:00",
+  "title": "Design System: FrameGrab",
+  "extensions": {
+    "colorMeta": {
+      "safelight": {
+        "role": "primary",
+        "displayName": "Safelight Amber",
+        "canonical": "#ffb340",
+        "tonalRamp": [
+          "#171108",
+          "#2f220e",
+          "#543a12",
+          "#925f12",
+          "#e58c06",
+          "#f1af4b",
+          "#edd3ab",
+          "#f7f1e8"
+        ]
+      },
+      "safelight-hover": {
+        "role": "primary",
+        "displayName": "Safelight Amber, Hover",
+        "canonical": "#ffbf5c",
+        "tonalRamp": [
+          "#171108",
+          "#2f220e",
+          "#543a12",
+          "#925f12",
+          "#e58d06",
+          "#f1b04b",
+          "#edd3ab",
+          "#f7f1e8"
+        ]
+      },
+      "safelight-pressed": {
+        "role": "primary",
+        "displayName": "Safelight Amber, Pressed",
+        "canonical": "#e39a2c",
+        "tonalRamp": [
+          "#15100a",
+          "#2b2112",
+          "#4c381a",
+          "#835c21",
+          "#cb8720",
+          "#deab5f",
+          "#e5d1b3",
+          "#f5f1ea"
+        ]
+      },
+      "safelight-ink": {
+        "role": "primary",
+        "displayName": "Safelight Ink",
+        "canonical": "#1a1206",
+        "tonalRamp": [
+          "#14100b",
+          "#292114",
+          "#47371f",
+          "#7a5a2a",
+          "#bb8330",
+          "#d2a86a",
+          "#e0d0b8",
+          "#f4f1eb"
+        ]
+      },
+      "safelight-dim": {
+        "role": "primary",
+        "displayName": "Dim Safelight",
+        "canonical": "#b7853a",
+        "tonalRamp": [
+          "#13100c",
+          "#272016",
+          "#443622",
+          "#735830",
+          "#af813b",
+          "#c9a773",
+          "#ddcfbb",
+          "#f3f0ec"
+        ]
+      },
+      "safelight-wash": {
+        "role": "primary",
+        "displayName": "Safelight Wash",
+        "canonical": "#2a1d0c",
+        "tonalRamp": [
+          "#13100b",
+          "#282015",
+          "#453521",
+          "#75562e",
+          "#b37e37",
+          "#cca470",
+          "#deceba",
+          "#f4f0ec"
+        ]
+      },
+      "film": {
+        "role": "neutral",
+        "displayName": "Raw Film",
+        "canonical": "#050403",
+        "tonalRamp": [
+          "#110f0d",
+          "#231f1a",
+          "#3b332b",
+          "#625242",
+          "#917559",
+          "#b39e89",
+          "#d4ccc4",
+          "#f2f0ee"
+        ]
+      },
+      "base": {
+        "role": "neutral",
+        "displayName": "Film Base",
+        "canonical": "#0b0a09",
+        "tonalRamp": [
+          "#100f0f",
+          "#201f1d",
+          "#363330",
+          "#58524b",
+          "#80756a",
+          "#a69e96",
+          "#cfccc9",
+          "#f0f0ef"
+        ]
+      },
+      "shelf": {
+        "role": "neutral",
+        "displayName": "Shelf",
+        "canonical": "#100e0c",
+        "tonalRamp": [
+          "#100f0e",
+          "#211f1c",
+          "#38332e",
+          "#5b5248",
+          "#857565",
+          "#aa9e92",
+          "#d1ccc7",
+          "#f1f0ef"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Image Well",
+        "canonical": "#120f0c",
+        "tonalRamp": [
+          "#110f0e",
+          "#221f1b",
+          "#3a332c",
+          "#5e5245",
+          "#8c755f",
+          "#af9e8e",
+          "#d3ccc5",
+          "#f1f0ee"
+        ]
+      },
+      "table": {
+        "role": "neutral",
+        "displayName": "Light-Box Table",
+        "canonical": "#151210",
+        "tonalRamp": [
+          "#100f0e",
+          "#211e1c",
+          "#37322f",
+          "#5a5049",
+          "#847266",
+          "#a99c93",
+          "#d0cbc8",
+          "#f1f0ef"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised Chip",
+        "canonical": "#1c1814",
+        "tonalRamp": [
+          "#110f0e",
+          "#211f1c",
+          "#38332e",
+          "#5c5247",
+          "#887563",
+          "#ac9e90",
+          "#d1ccc7",
+          "#f1f0ee"
+        ]
+      },
+      "raised-hover": {
+        "role": "neutral",
+        "displayName": "Raised Chip, Hover",
+        "canonical": "#241f1a",
+        "tonalRamp": [
+          "#100f0e",
+          "#211f1c",
+          "#38332e",
+          "#5c5247",
+          "#877563",
+          "#ab9e91",
+          "#d1ccc7",
+          "#f1f0ef"
+        ]
+      },
+      "raised-pressed": {
+        "role": "neutral",
+        "displayName": "Raised Chip, Pressed",
+        "canonical": "#2c261f",
+        "tonalRamp": [
+          "#110f0e",
+          "#211f1c",
+          "#39332d",
+          "#5d5247",
+          "#897762",
+          "#ac9f90",
+          "#d2ccc6",
+          "#f1f0ee"
+        ]
+      },
+      "raised-on": {
+        "role": "neutral",
+        "displayName": "Raised Chip, On",
+        "canonical": "#332b22",
+        "tonalRamp": [
+          "#110f0e",
+          "#221f1b",
+          "#3a332c",
+          "#5e5245",
+          "#8c775f",
+          "#af9f8e",
+          "#d3ccc5",
+          "#f1f0ee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#241f1a",
+        "tonalRamp": [
+          "#100f0e",
+          "#211f1c",
+          "#38332e",
+          "#5c5247",
+          "#877563",
+          "#ab9e91",
+          "#d1ccc7",
+          "#f1f0ef"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#3a2f22",
+        "tonalRamp": [
+          "#110f0d",
+          "#231f1a",
+          "#3c342a",
+          "#625341",
+          "#927858",
+          "#b4a088",
+          "#d5cdc3",
+          "#f2f0ee"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#e9e1d3",
+        "tonalRamp": [
+          "#12100d",
+          "#242019",
+          "#3e3628",
+          "#67573c",
+          "#9b7f50",
+          "#baa682",
+          "#d7cfc1",
+          "#f2f0ed"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Warm Grey",
+        "canonical": "#8a7d6b",
+        "tonalRamp": [
+          "#100f0e",
+          "#211f1c",
+          "#37342f",
+          "#5a534a",
+          "#837867",
+          "#a9a094",
+          "#d0cdc8",
+          "#f1f0ef"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Faded",
+        "canonical": "#5a5044",
+        "tonalRamp": [
+          "#100f0e",
+          "#211f1c",
+          "#38332e",
+          "#5b5249",
+          "#857766",
+          "#aa9f93",
+          "#d1ccc7",
+          "#f1f0ef"
+        ]
+      },
+      "mark": {
+        "role": "neutral",
+        "displayName": "Mark White",
+        "canonical": "#f4ecdc",
+        "tonalRamp": [
+          "#13110c",
+          "#272116",
+          "#443922",
+          "#735d30",
+          "#b0893b",
+          "#c9ad73",
+          "#ddd2bb",
+          "#f3f1ec"
+        ]
+      },
+      "alert": {
+        "role": "error",
+        "displayName": "Warm Red",
+        "canonical": "#ec8a6e",
+        "tonalRamp": [
+          "#150c0a",
+          "#2b1712",
+          "#4c251a",
+          "#833620",
+          "#cb4620",
+          "#de7b5e",
+          "#e5beb3",
+          "#f5edea"
+        ]
+      },
+      "done": {
+        "role": "success",
+        "displayName": "Sage",
+        "canonical": "#9fbf8a",
+        "tonalRamp": [
+          "#0f110d",
+          "#1e231a",
+          "#313d29",
+          "#4e643f",
+          "#6f9655",
+          "#99b686",
+          "#cad6c2",
+          "#eff2ee"
+        ]
+      },
+      "lens-rim-top": {
+        "role": "neutral",
+        "displayName": "Lens Rim, Top",
+        "canonical": "#4a3b2b",
+        "tonalRamp": [
+          "#110f0d",
+          "#231f1a",
+          "#3c332a",
+          "#635241",
+          "#937658",
+          "#b49f88",
+          "#d5ccc3",
+          "#f2f0ee"
+        ]
+      },
+      "lens-rim-bottom": {
+        "role": "neutral",
+        "displayName": "Lens Rim, Bottom",
+        "canonical": "#1d1813",
+        "tonalRamp": [
+          "#110f0e",
+          "#221f1b",
+          "#3a332c",
+          "#5f5244",
+          "#8d755e",
+          "#af9e8d",
+          "#d3ccc5",
+          "#f1f0ee"
+        ]
+      },
+      "checker-light": {
+        "role": "neutral",
+        "displayName": "Checker Light",
+        "canonical": "#dcd2c2",
+        "tonalRamp": [
+          "#11100d",
+          "#23201a",
+          "#3c352a",
+          "#635640",
+          "#947c57",
+          "#b5a388",
+          "#d5cec3",
+          "#f2f0ee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Project name in the top bar and empty-state headlines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel and editor titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Body text and control labels."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Setting names and emphasised body."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chip labels."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Small chips and segments."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Help lines and notes."
+      },
+      "edge-code": {
+        "displayName": "Edge Code",
+        "purpose": "Frame codes, times, counts, durations, sizes; sized 8 to 16 by context."
+      },
+      "group-label": {
+        "displayName": "Group Label",
+        "purpose": "Uppercase label naming a list group or a form row; never above a headline."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-float",
+        "value": "0 16px 28px rgba(0,0,0,0.55)",
+        "purpose": "Detection, the GIF editor and the Remove Background editor."
+      },
+      {
+        "name": "arrival-glow",
+        "value": "0 0 14px rgba(255,179,64,0.9)",
+        "purpose": "With a 2.5px safelight outline, fading out over 1.4s around a frame just landed from Grab This Frame."
+      },
+      {
+        "name": "lens-drop",
+        "value": "0 18px 30px rgba(0,0,0,0.65)",
+        "purpose": "The loupe lens mount, the deepest object in the app."
+      },
+      {
+        "name": "toast-float",
+        "value": "0 8px 16px rgba(0,0,0,0.5)",
+        "purpose": "Toasts at the foot of the sheet."
+      },
+      {
+        "name": "overlay-card",
+        "value": "0 10px 18px rgba(0,0,0,0.6)",
+        "purpose": "Empty, analysing and missing-video cards."
+      },
+      {
+        "name": "safelight-bloom",
+        "value": "0 0 40px rgba(255,179,64,0.13)",
+        "purpose": "Behind the light-box table only."
+      },
+      {
+        "name": "mark-lift",
+        "value": "0 1px 2px rgba(0,0,0,0.55)",
+        "purpose": "Legibility of small marks over pictures (rank dot, brackets, slider knob)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": "ease-out 120ms",
+        "purpose": "Chip hover fills."
+      },
+      {
+        "name": "toggle",
+        "value": "ease-out 140ms",
+        "purpose": "Switch knob travel."
+      },
+      {
+        "name": "overlay",
+        "value": "ease-out 160ms",
+        "purpose": "Loupe and GIF editor fade in and out."
+      },
+      {
+        "name": "panel",
+        "value": "ease-out 200ms",
+        "purpose": "Project list and player panel slide."
+      },
+      {
+        "name": "land-scroll",
+        "value": "ease-in-out 450ms",
+        "purpose": "Scroll a newly grabbed frame's strip to the middle of the sheet."
+      },
+      {
+        "name": "develop",
+        "value": "ease-out 1100ms, 350ms delay",
+        "purpose": "A grabbed frame comes up from overexposed and soft to full, like a print in the tray."
+      },
+      {
+        "name": "arrival-fade",
+        "value": "ease-in 1400ms, 1300ms delay",
+        "purpose": "The arrival glow fades out."
+      },
+      {
+        "name": "reduce-motion",
+        "value": "none",
+        "purpose": "With Reduce Motion on, transitions and flashes are dropped."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "window-min",
+        "value": "860px x 560px"
+      },
+      {
+        "name": "player-controls-min",
+        "value": "260px"
+      },
+      {
+        "name": "sidebar",
+        "value": "228px"
+      },
+      {
+        "name": "top-bar",
+        "value": "52px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Chip",
+      "kind": "button",
+      "refersTo": "chip-primary",
+      "description": "The one safelight action on a surface (Pick Best, Save GIF, Grab This Frame).",
+      "html": "<button class=\"ds-chip-primary\">Pick Best 12</button>",
+      "css": ".ds-chip-primary{height:30px;padding:0 13px;border:0;border-radius:7px;background:#ffb340;color:#1a1206;font:600 12.5px -apple-system,system-ui,sans-serif;transition:background .12s ease-out;cursor:default}.ds-chip-primary:hover{background:#ffbf5c}.ds-chip-primary:active{background:#e39a2c}.ds-chip-primary:focus-visible{outline:1.5px solid rgba(244,236,220,.9);outline-offset:3px}"
+    },
+    {
+      "name": "Primary Outline Chip",
+      "kind": "button",
+      "refersTo": "chip-primary-outline",
+      "description": "The primary while another surface's primary is the filled amber one.",
+      "html": "<button class=\"ds-chip-outline\">Pick Best 12</button>",
+      "css": ".ds-chip-outline{height:30px;padding:0 13px;border:1.5px solid #ffb340;border-radius:7px;background:#1c1814;color:#ffb340;font:600 12.5px -apple-system,system-ui,sans-serif;transition:background .12s ease-out}.ds-chip-outline:hover{background:#241f1a}.ds-chip-outline:active{background:#2c261f}.ds-chip-outline:focus-visible{outline:1.5px solid rgba(244,236,220,.9);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Chip",
+      "kind": "button",
+      "refersTo": "chip-secondary",
+      "description": "Flat warm-dark chip for every other action (Detection, Player, Make GIF, Export).",
+      "html": "<button class=\"ds-chip\">Detection</button> <button class=\"ds-chip ds-chip-on\">Player</button>",
+      "css": ".ds-chip{height:30px;padding:0 13px;border:0;border-radius:7px;background:#1c1814;color:#e9e1d3;font:600 12.5px -apple-system,system-ui,sans-serif;transition:background .12s ease-out}.ds-chip:hover{background:#241f1a}.ds-chip:active{background:#2c261f}.ds-chip-on{background:#332b22}.ds-chip:focus-visible{outline:1.5px solid rgba(244,236,220,.9);outline-offset:3px}"
+    },
+    {
+      "name": "Segmented Choice",
+      "kind": "chip",
+      "refersTo": "segmented-well",
+      "description": "Choices in a film well; the chosen segment lifts, never amber.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button>Compact</button><button class=\"on\">Balanced</button><button>Crisp</button></div>",
+      "css": ".ds-seg{display:inline-flex;gap:2px;padding:2px;background:#050403;border:1px solid #241f1a;border-radius:8px}.ds-seg button{height:24px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#8a7d6b;font:600 11.5px -apple-system,system-ui,sans-serif}.ds-seg button:hover{color:#e9e1d3}.ds-seg button.on{background:#332b22;color:#e9e1d3}.ds-seg button:focus-visible{outline:1.5px solid rgba(244,236,220,.9);outline-offset:3px}"
+    },
+    {
+      "name": "Well Text Field",
+      "kind": "input",
+      "refersTo": "text-field",
+      "description": "A text field cut into the film; warm-white edge while typing.",
+      "html": "<input class=\"ds-field\" placeholder=\"Caption\" value=\"LGTM\">",
+      "css": ".ds-field{height:30px;padding:0 10px;background:#050403;color:#e9e1d3;border:1px solid #3a2f22;border-radius:7px;font:13px -apple-system,system-ui,sans-serif;caret-color:#ffb340;outline:none}.ds-field::placeholder{color:#8a7d6b}.ds-field:focus{border:1.5px solid rgba(244,236,220,.85)}"
+    },
+    {
+      "name": "Project Row",
+      "kind": "nav",
+      "refersTo": "project-row-active",
+      "description": "The project list: name over an edge-code meta line; active row in safelight wash.",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-label\">PROJECTS</div><a class=\"ds-row on\"><b>poses</b><span>86 stills · 3:52</span></a><a class=\"ds-row\"><b>Converse demo</b><span>35 stills · 1:48</span></a></nav>",
+      "css": ".ds-nav{background:#100e0c;padding:12px;width:228px}.ds-label{font:600 10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;color:#8a7d6b;margin:0 12px 8px}.ds-row{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-radius:6px;color:#e9e1d3}.ds-row:hover{background:#1c1814}.ds-row b{font:600 14px -apple-system,system-ui,sans-serif}.ds-row span{font:500 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.04em;color:#8a7d6b}.ds-row.on{background:#2a1d0c}.ds-row.on b{color:#ffb340}.ds-row.on span{color:#b7853a}"
+    },
+    {
+      "name": "Film Strip Frame",
+      "kind": "custom",
+      "refersTo": "rank-dot",
+      "description": "A still on film: sprocket rebates, 1.5px frame, edge code; a pick wears the grease-pencil ring and rank dot.",
+      "html": "<div class=\"ds-strip\"><div class=\"ds-sprk\"></div><div class=\"ds-frames\"><figure><div class=\"ds-pic\"></div><figcaption><b>07A</b> 0:21.20</figcaption></figure><figure class=\"pick\"><div class=\"ds-pic\"><svg viewBox=\"0 0 160 90\" preserveAspectRatio=\"none\"><path d=\"M14 12 C50 2 120 3 150 14 C160 40 158 70 144 82 C100 90 40 89 12 80 C2 60 3 30 18 10\" fill=\"none\" stroke=\"#ffb340\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg><i>2</i></div><figcaption><b>08A</b> 0:22.70</figcaption></figure><figure class=\"sel\"><div class=\"ds-pic\"></div><figcaption><b>09A</b> 0:24.70</figcaption></figure></div><div class=\"ds-sprk\"></div></div>",
+      "css": ".ds-strip{background:#050403;padding:0}.ds-sprk{height:16px;background:radial-gradient(circle,transparent 0,transparent 0) ,repeating-linear-gradient(90deg,transparent 0 6px,#3a2f22 6px 17px,transparent 17px 24px);background-size:auto,24px 7px;background-repeat:no-repeat,repeat-x;background-position:0 0,0 50%}.ds-frames{display:flex;gap:8px;padding:10px 14px 0}.ds-frames figure{margin:0}.ds-pic{position:relative;width:160px;height:90px;background:#120f0c linear-gradient(135deg,#3b3128,#7a6650);border-radius:1.5px}.ds-pic svg{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px)}.ds-pic i{position:absolute;top:-9px;right:-3px;width:22px;height:22px;border-radius:50%;background:#ffb340;color:#1a1206;font:800 11.5px/22px ui-monospace,SFMono-Regular,monospace;text-align:center;font-style:normal;box-shadow:0 1px 2px rgba(0,0,0,.55)}.sel .ds-pic{box-shadow:inset 0 0 0 2.5px #f4ecdc}figcaption{height:18px;margin-top:10px;font:500 10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.04em;color:#b7853a}figcaption b{color:#ffb340;margin-right:6px}"
+    },
+    {
+      "name": "Loupe Lens",
+      "kind": "custom",
+      "refersTo": "loupe-lens",
+      "description": "The loupe: a thick film-black lens mount with a warm rim, the picture, the neighbour strip and a printed edge-code line.",
+      "html": "<div class=\"ds-lens\"><div class=\"ds-lens-pic\"></div><div class=\"ds-lens-print\"><b>08A</b> 0:22.70 <em>PICK 2</em> <span>as detected</span></div></div>",
+      "css": ".ds-lens{width:320px;padding:16px;background:#050403;border-radius:26px;border:3px solid transparent;background:linear-gradient(#050403,#050403) padding-box,linear-gradient(#4a3b2b,#1d1813) border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.8),0 18px 30px rgba(0,0,0,.65)}.ds-lens-pic{height:180px;border-radius:8px;background:#120f0c linear-gradient(135deg,#3b3128,#7a6650);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7)}.ds-lens-print{margin-top:10px;height:18px;padding:0 4px;font:500 12px ui-monospace,SFMono-Regular,monospace;letter-spacing:.04em;color:#e9e1d3;white-space:nowrap}.ds-lens-print b{color:#ffb340;font-size:13px;margin-right:8px}.ds-lens-print em{font-style:normal;font-weight:700;font-size:11px;color:#ffb340;margin:0 8px}.ds-lens-print span{font-size:11px;color:#8a7d6b}"
+    },
+    {
+      "name": "Transparency Backdrop",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Warm 10px checker behind a cut-out, Dark or Light.",
+      "html": "<div class=\"ds-checker\"></div> <div class=\"ds-checker light\"></div>",
+      "css": ".ds-checker{display:inline-block;width:160px;height:100px;border:1px solid #241f1a;background-color:#151210;background-image:conic-gradient(#1c1814 25%,transparent 0 50%,#1c1814 0 75%,transparent 0);background-size:20px 20px}.ds-checker.light{background-color:#e9e1d3;background-image:conic-gradient(#dcd2c2 25%,transparent 0 50%,#dcd2c2 0 75%,transparent 0)}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "The raised table surface for Detection, the GIF editor and the Remove Background editor.",
+      "html": "<section class=\"ds-panel\"><h3>Detection</h3><p>Higher finds more, finer-grained stills.</p></section>",
+      "css": ".ds-panel{width:300px;padding:16px;background:#151210;border:1px solid rgba(58,47,34,.8);border-radius:12px;box-shadow:0 16px 28px rgba(0,0,0,.55)}.ds-panel h3{margin:0 0 12px;font:700 18px 'DIN Alternate',-apple-system,sans-serif;color:#e9e1d3}.ds-panel p{margin:0;font:11.5px -apple-system,system-ui,sans-serif;color:#8a7d6b}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Light-Box Session",
+    "overview": "FrameGrab is a photographer at a light box with a fresh contact sheet. Every held moment of a video is printed as a frame on a length of film, sprocket holes punched along both rebates, an amber edge code under each frame. The keepers get circled in grease pencil and numbered. The loupe is how you look closer. The whole window is dark, warm and quiet so the pictures are the brightest thing in it.\n\nThe system is a single fixed tonal ramp of warm near-blacks (the app is dark only), one safelight amber that marks what matters, and a warm white that marks what you're touching. Controls are flat warm-dark chips drawn by the app itself; stock macOS controls do not show, except native menus, which open from chips so they behave like every other menu on the Mac. Density is a working tool's density: compact controls close to the pictures, the pictures given the space.\n\nIt refuses the category default: a stock dark shell with rounded thumbnail cards and one blue accent button. Thumbnails here are film frames, not cards.",
+    "keyCharacteristics": [
+      "Stills sit on film strips: a sprocket rebate above and below, frames between, edge codes under each.",
+      "One safelight amber for picks, the current frame and the single primary action. Nothing else glows.",
+      "Selection and keyboard focus are warm white, never amber.",
+      "Picks wear a hand-drawn grease-pencil ring and a numbered amber rank dot.",
+      "DIN Alternate for names and titles, SF Pro for reading, SF Mono for edge codes, times and counts.",
+      "Every control redrawn; keyboard, VoiceOver and Reduce Motion survive the redraw."
+    ],
+    "rules": [
+      {
+        "name": "The One Safelight Rule",
+        "body": "Amber marks picks, the current frame and the primary action, and nothing else. Exactly one chip on screen is filled amber: when an overlay or the player brings its own primary (Save GIF, Save PNG, Grab This Frame), Pick Best in the top bar drops to the amber outline chip.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm White Hand Rule",
+        "body": "Whatever the user is touching (selection, keyboard focus, marquee) is warm white. Amber is what the app or the user has judged; white is where the hand is. They never swap.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Only Rule",
+        "body": "The palette is fixed values, not appearance-dependent. The window forces dark Aqua so native menus match.",
+        "section": "colors"
+      },
+      {
+        "name": "The Edge Code Rule",
+        "body": "Numbers that come off the film (frame numbers, times, counts, durations, sizes) are set in tracked mono. Words you read are set in SF Pro.",
+        "section": "typography"
+      },
+      {
+        "name": "The Labels Name Controls Rule",
+        "body": "The uppercase mono group label names a list or a row of controls beside or below it. It never sits above a headline or title as decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Glow Rule",
+        "body": "The safelight bloom belongs to the light box, and the only other glow is a frame developing: a just-grabbed frame arrives overexposed and soft, comes up to full over about a second, while a safelight glow around it fades out (Reduce Motion keeps only the fading glow). No surface or control glows at rest.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every still on a film strip with sprockets and an edge code; never as a free-floating card.",
+      "**Do** keep exactly one filled amber chip on screen, and switch others to the amber outline when an overlay owns the primary.",
+      "**Do** mark selection, focus and the marquee in mark white, and picks in amber.",
+      "**Do** set numbers that come off the film in tracked mono with tabular digits.",
+      "**Do** draw every control in the chip vocabulary with its own warm-white focus ring, keeping a real control or accessibility representation underneath.",
+      "**Do** honour Reduce Motion: drop animated transitions and flashes when it's on.",
+      "**Do** take every gap from the 4-point scale and every colour from the palette."
+    ],
+    "donts": [
+      "**Don't** use amber for selection, focus, hover or decoration; it means picked, current or primary.",
+      "**Don't** give any surface other than the light box a coloured glow.",
+      "**Don't** let a stock macOS button, segmented control, slider or text field show; native menus are the one exception.",
+      "**Don't** round frames on a film strip beyond 1.5px or put them on rounded cards; only the picture seen through the loupe lens is rounded.",
+      "**Don't** add a light appearance on top of these values; the palette is dark only.",
+      "**Don't** use text-muted for anything a user needs to read."
+    ]
+  }
+}

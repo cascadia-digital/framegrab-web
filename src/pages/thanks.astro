@@ -1,0 +1,29 @@
+---
+// Polar's success page: https://framegrab.app/thanks?checkout_id={CHECKOUT_ID}
+import Article from '../components/Article.astro';
+import SupportEmail from '../components/SupportEmail.astro';
+import Button from '../components/Button.astro';
+import { customerPortalUrl, downloadUrl, seats } from '../config';
+---
+
+<Article title="Thank you · FrameGrab" heading="Thank you" meta="LICENSE ON ITS WAY" description="Your FrameGrab license key is on its way by email." noindex>
+    <p class="text-xl text-mark">Your license key is in your receipt email from Polar. It usually arrives within a minute or two.</p>
+
+    <h2>Enter your key</h2>
+    <ol>
+        <li>Open FrameGrab. Don’t have it yet? <a href={downloadUrl || '/'}>Download it here</a>.</li>
+        <li>Choose <strong>FrameGrab › Settings…</strong> and open <strong>License</strong>.</li>
+        <li>Click <strong>Enter License Key…</strong>, paste the key from the email, and activate it.</li>
+    </ol>
+    <p>That’s it. Exporting and saving work for good, and every future update is included.</p>
+
+    <h2>Using it on more than one Mac</h2>
+    <p>Your key works on up to {seats} Macs. To move it to a different Mac, open <strong>FrameGrab › Settings › License</strong> on the one you’re leaving and choose <strong>Deactivate This Mac</strong>. That frees the seat for the new one. If a Mac is gone for good, you can free its seat in <a href={customerPortalUrl}>Polar’s customer portal</a>, or email me.</p>
+
+    <h2>Can’t find the email?</h2>
+    <p>Check your spam folder, or find your key in <a href={customerPortalUrl}>Polar’s customer portal</a> by signing in with the email you used to buy. Still stuck? Email <SupportEmail /> and I’ll sort it out.</p>
+
+    <div class="not-prose mt-10">
+        <Button href={downloadUrl} label="Download FrameGrab" variant="secondary" icon="download" event="Download" />
+    </div>
+</Article>

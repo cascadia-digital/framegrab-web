@@ -1,0 +1,53 @@
+---
+import Article from '../components/Article.astro';
+import Summary from '../components/Summary.astro';
+import SupportEmail from '../components/SupportEmail.astro';
+import { seats, fathomSite } from '../config';
+---
+
+<Article title="Privacy Policy · FrameGrab" heading="Privacy Policy" meta="EFFECTIVE DECEMBER 11, 2026" description="FrameGrab doesn't collect your data. Your videos and stills stay on your Mac, and the app has no analytics or tracking.">
+    <Summary slot="summary">
+        <p class="font-semibold text-mark">The short version: FrameGrab doesn’t collect any of your data.</p>
+        <p class="mt-2 text-grey-soft">Your videos, stills, GIFs and cut-outs are made on your Mac and never leave it. There are no accounts, no analytics, no ads and no tracking in the app. The only time FrameGrab contacts anyone is to check a license key with Polar, our payment provider.</p>
+    </Summary>
+
+    <h2>Who we are</h2>
+    <p>FrameGrab is made by Cascadia Digital Inc. ("we", "us"), in British Columbia, Canada. This policy explains what information the FrameGrab Mac app, its command-line tool and MCP server, and this website use, and how.</p>
+
+    <h2>Your videos and stills</h2>
+    <p>FrameGrab opens the videos you choose and analyses them on your Mac, using Apple’s Vision and AVFoundation frameworks. Finding stills, Pick Best, sharpness, GIFs and Remove Background all run on your Mac. Your videos and everything made from them are never uploaded, copied to us, or shared with anyone.</p>
+    <p>FrameGrab keeps a project for each video on your Mac, in its Application Support folder: the analysis, your picks and small thumbnails. Deleting a project removes these and never touches the video itself. The app also keeps a few settings, such as detection and export preferences.</p>
+
+    <h2>AI assistants</h2>
+    <p>If you connect FrameGrab’s MCP server to an AI assistant such as Claude, the assistant can ask FrameGrab for stills and contact sheets so it can look at them. Those images go to the assistant you connected, under that assistant’s own terms and privacy policy. FrameGrab only does this when your assistant asks, and never sends anything to us.</p>
+
+    <h2>Buying and activating a license</h2>
+    <p>FrameGrab is sold through <a href="https://polar.sh">Polar</a>, which acts as the merchant of record. When you buy, Polar collects your name, email address and payment details to process the payment and send your license key. We receive your name, email address and order details from Polar so we can help with support and refunds. We never see your full card details. Polar handles this information under <a href="https://polar.sh/legal/privacy">its privacy policy</a>.</p>
+    <p>When you enter your license key, FrameGrab sends Polar the key and a label so you can tell your Macs apart in Polar’s customer portal: your Mac’s model and its computer name, such as “MacBook Pro, Studio”. It doesn’t send your Mac’s serial number or any other hardware identifier. Polar confirms the key, counts the activation (up to {seats} Macs) and returns an activation ID, which FrameGrab saves in your Mac’s Keychain with the key.</p>
+    <p>At most once a day, FrameGrab sends the key and activation ID to Polar again to confirm the license is still active. If it can’t reach Polar, the license keeps working for 14 days. Choosing <strong>Deactivate This Mac</strong> in Settings sends them once more to free that Mac. Nothing about your videos or stills is ever sent.</p>
+
+    <h2>The free trial</h2>
+    <p>The trial’s start date is kept on your Mac, in the Keychain and in a small file, so the trial doesn’t restart if one of them is removed. It isn’t sent anywhere.</p>
+
+    <h2>Downloads</h2>
+    <p>FrameGrab downloads from downloads.framegrab.app, which is served by Cloudflare. When you download it, we may count the download. A count records only the file name and the day. No IP address or other information about you is stored.</p>
+
+    <h2>This website</h2>
+    {fathomSite ? (
+        <p>This website (framegrab.app) is hosted by Netlify, which keeps standard server logs. We use <a href="https://usefathom.com/privacy">Fathom Analytics</a> to count visits. Fathom doesn’t use cookies, doesn’t collect personal information, and doesn’t track you across other websites. We only see totals, like how many people visited a page or clicked Download.</p>
+    ) : (
+        <p>This website (framegrab.app) is hosted by Netlify, which keeps standard server logs. It has no analytics, no cookies and no tracking.</p>
+    )}
+
+    <h2>Email</h2>
+    <p>If you email us, we use your message and address only to reply and help you. We don’t add you to a mailing list.</p>
+
+    <h2>Children</h2>
+    <p>FrameGrab doesn’t collect personal information from anyone, including children under 13.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, we’ll update this page and the effective date above. If FrameGrab ever starts collecting data, we’ll update this policy before that change ships.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy? Email <SupportEmail />.</p>
+</Article>

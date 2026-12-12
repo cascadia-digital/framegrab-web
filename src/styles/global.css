@@ -1,0 +1,154 @@
+/* FrameGrab site: the app's Contact Sheet world. Warm near-blacks, one safelight amber, film furniture. */
+@import "tailwindcss";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-800.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+@import "@fontsource/caveat/latin-700.css";
+
+@theme {
+    /* DIN Alternate on the Mac; Barlow Condensed carries the same lab-label lettering on the web. */
+    --font-display: "Barlow Condensed", "DIN Alternate", system-ui, sans-serif;
+    --font-sans: system-ui, -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    /* The grease pencil. Used for proof marks only. */
+    --font-hand: "Caveat", "Bradley Hand", cursive;
+
+    --color-safelight: #ffb340;
+    --color-safelight-hover: #ffbf5c;
+    --color-safelight-pressed: #e39a2c;
+    --color-safelight-ink: #1a1206;
+    --color-safelight-dim: #b7853a;
+    --color-safelight-wash: #2a1d0c;
+    --color-film: #050403;
+    --color-base: #0b0a09;
+    --color-shelf: #100e0c;
+    --color-well: #120f0c;
+    --color-table: #151210;
+    --color-raised: #1c1814;
+    --color-raised-hover: #241f1a;
+    --color-raised-pressed: #2c261f;
+    --color-raised-on: #332b22;
+    --color-hairline: #241f1a;
+    --color-rule: #3a2f22;
+    --color-paper: #e9e1d3;
+    --color-grey: #8a7d6b;
+    /* Warm grey lifted a step for small text on the darkest grounds: 6.4:1 on base. */
+    --color-grey-soft: #a99c88;
+    --color-muted: #5a5044;
+    --color-mark: #f4ecdc;
+    --color-alert: #ec8a6e;
+    --color-done: #9fbf8a;
+}
+
+:root {
+    color-scheme: dark;
+}
+
+html {
+    overflow-x: clip;
+    background: var(--color-base);
+    color: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-rule) var(--color-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+::selection { background: rgb(244 236 220 / 0.22); color: var(--color-mark); }
+
+/* Warm white is where the hand is: every focus ring is mark white, never amber. */
+.focus-ring {
+    outline-offset: 3px;
+    &:focus-visible { outline: 1.5px solid var(--color-mark); }
+}
+
+/* Edge codes: numbers that come off the film, tracked mono with tabular digits. */
+.edge {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.group-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* A row of sprocket holes: 11 × 7 rounded holes on a 24px pitch, punched in raw film. */
+.sprockets {
+    position: relative;
+    height: 19px;
+    background: var(--color-film);
+}
+.sprockets::before {
+    content: "";
+    position: absolute;
+    inset: 6px 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7'%3E%3Crect x='6.5' width='11' height='7' rx='1.6' fill='%233a2f22'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 24px 7px;
+}
+
+/* The safelight under the light box: the one coloured glow on the page. */
+.lightbox-glow {
+    position: relative;
+    isolation: isolate;
+}
+.lightbox-glow::before {
+    content: "";
+    position: absolute;
+    inset: -6% 0 -2%;
+    z-index: -1;
+    background: radial-gradient(ellipse 50% 46% at 50% 52%, rgb(255 179 64 / 0.16), rgb(255 179 64 / 0.05) 55%, transparent 75%);
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .lightbox-glow::before { inset: -6% -4% -2%; }
+}
+
+/* The app window, with the panel-float shadow a Mac window casts on the table. */
+.app-window {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow:
+        0 0 0 1px #2a231c,
+        0 16px 28px rgb(0 0 0 / 0.55),
+        0 40px 100px -20px rgb(0 0 0 / 0.8);
+}
+
+/* Long-form text on the light box. */
+.page-prose {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-paper);
+
+    & h2 { margin-top: 2.75rem; font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; letter-spacing: 0; }
+    & h2:first-child { margin-top: 0; }
+    & h3 { margin-top: 1.75rem; font-weight: 600; font-size: 1.0625rem; }
+    & p, & ul, & ol { margin-top: 0.85rem; }
+    & ul { padding-left: 1.25rem; list-style: disc; }
+    & ol { padding-left: 1.4rem; list-style: decimal; }
+    & li + li { margin-top: 0.4rem; }
+    & li::marker { color: var(--color-grey); font-family: var(--font-mono); font-size: 0.85em; }
+    & strong { font-weight: 600; color: var(--color-mark); }
+    & code { font-family: var(--font-mono); font-size: 0.88em; background: var(--color-film); border: 1px solid var(--color-hairline); border-radius: 7px; padding: 0.1em 0.35em; }
+    & a:not([class]), & a.support-email { color: var(--color-paper); text-decoration: underline; text-decoration-color: rgb(233 225 211 / 0.35); text-underline-offset: 3px; }
+    & a:not([class]):hover, & a.support-email:hover { text-decoration-color: currentColor; }
+}
+
+/* Launch pricing: shown in the build until launchEnds, and hidden in the browser once it has passed. */
+html[data-launch="off"] [data-launch-only] { display: none !important; }
+html:not([data-launch="off"]) [data-launch-off] { display: none !important; }
+
+/* Proof marks: pathLength="1" on every stroke keeps them ready for a draw-on, but they ship drawn. */
+.mark-stroke { stroke-dasharray: 1 1; stroke-dashoffset: 0; }

@@ -1,0 +1,26 @@
+---
+// A text page (support, privacy, terms, refunds, thanks, changelog), set on the light-box table.
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+    title: string;
+    heading: string;
+    description: string;
+    /** A short line in edge code under the heading: a date, a status. */
+    meta?: string;
+    noindex?: boolean;
+}
+
+const { title, heading, description, meta, noindex = false } = Astro.props;
+---
+
+<Layout title={title} description={description} noindex={noindex}>
+    <article class="mx-auto max-w-2xl px-5 pt-14 pb-24 sm:px-8 sm:pt-20">
+        <h1 class="font-display text-5xl leading-[0.95] font-extrabold text-balance sm:text-6xl">{heading}</h1>
+        {meta && <p class="edge mt-4 text-xs text-safelight-dim">{meta}</p>}
+        <slot name="summary" />
+        <div class="page-prose mt-10">
+            <slot />
+        </div>
+    </article>
+</Layout>

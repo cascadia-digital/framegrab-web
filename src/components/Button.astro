@@ -1,0 +1,39 @@
+---
+// The site's chips, in the app's vocabulary. With no URL it shows a quiet "Coming soon" instead of a link.
+interface Props {
+    href: string;
+    label: string;
+    soon?: string;
+    /** primary: the one amber action. secondary: raised warm-dark. */
+    variant?: 'primary' | 'secondary';
+    size?: 'lg' | 'sm';
+    icon?: 'download';
+    /** A Fathom event name sent when the link is clicked (see Layout.astro). */
+    event?: string;
+    class?: string;
+    id?: string;
+}
+
+const { href, label, soon = 'Coming soon', variant = 'primary', size = 'lg', icon, event, class: className, id } = Astro.props;
+const base = 'focus-ring inline-flex items-center justify-center gap-2 rounded-[7px] font-sans font-semibold whitespace-nowrap transition-colors duration-150 ease-out';
+const sizes = { lg: 'h-12 px-5 text-base', sm: 'h-9 px-3.5 text-sm' };
+const styles = {
+    primary: 'bg-safelight text-safelight-ink hover:bg-safelight-hover active:bg-safelight-pressed',
+    secondary: 'bg-raised text-paper ring-1 ring-rule ring-inset hover:bg-raised-hover active:bg-raised-pressed',
+};
+---
+
+{href ? (
+    <a id={id} href={href} class:list={[base, sizes[size], styles[variant], className]} data-fathom-event={event}>
+        {icon === 'download' && (
+            <svg class="size-[1.05em] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v12M6 11l6 6 6-6M5 20h14" />
+            </svg>
+        )}
+        {label}
+    </a>
+) : (
+    <span class:list={[base, sizes[size], 'cursor-default text-grey-soft ring-1 ring-rule ring-inset', className]} aria-label={`${label}: ${soon.toLowerCase()}`}>
+        {soon}
+    </span>
+)}

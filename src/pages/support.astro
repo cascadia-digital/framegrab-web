@@ -1,0 +1,69 @@
+---
+import Article from '../components/Article.astro';
+import SupportEmail from '../components/SupportEmail.astro';
+import { customerPortalUrl, seats, trialDays } from '../config';
+
+const questions = [
+    {
+        q: 'How do I start?',
+        a: 'Drop a video onto the FrameGrab window, or choose <strong>File › New Project…</strong> (⌘N). FrameGrab finds every held pose or expression and lays the sharpest frame of each out as a contact sheet. Each video becomes a project in the sidebar, so you can come back to it any time.',
+    },
+    {
+        q: 'It split my video into too many stills, or too few.',
+        a: 'Use the sensitivity slider in <strong>Detection</strong>. Lower splits poses more finely; higher keeps fewer, longer holds. The advanced settings (motion threshold, drift and minimum hold) are there too. Changes apply instantly, without analysing the video again.',
+    },
+    {
+        q: 'How does Pick Best choose?',
+        a: 'It scores every still with Apple’s Vision: a sharp face, open eyes, how good the shot looks, and gestures like a thumbs-up, pointing or arms crossed. It skips near-duplicates and circles the top 12. Use the menu beside <strong>Pick Best</strong> to pick 6 or 24 instead.',
+    },
+    {
+        q: 'How do I get a sharper version of a still?',
+        a: 'Select it and press <strong>Space</strong> to open the loupe. The arrow keys step one frame at a time and show how sharp each frame is, and <strong>Find Sharpest</strong> (⌥⌘F) jumps to the crispest frame nearby. Your choice is used when you export.',
+    },
+    {
+        q: 'The moment I want isn’t on the sheet.',
+        a: 'Open the player (⌥⌘P), scrub to the moment and choose <strong>Grab This Frame</strong> (⌘G). It’s added to the sheet like any other still.',
+    },
+    {
+        q: 'My GIF is too big for Slack.',
+        a: 'FrameGrab keeps GIFs small automatically, lowering the frame rate and size a little when it needs to. Choose <strong>Compact</strong> for the smallest file, and use the size presets for Slack, Discord or X.',
+    },
+    {
+        q: 'FrameGrab says “Video missing”.',
+        a: 'The video was moved or renamed outside FrameGrab. Choose <strong>Locate…</strong> and point it at the file. Your stills and picks are kept.',
+    },
+    {
+        q: 'How does the trial work?',
+        a: `For ${trialDays} days, every feature works with nothing to sign up for. After that, exporting and saving need a license. You can buy one from <strong>FrameGrab › Settings › License</strong> or from the pricing section on this site.`,
+    },
+    {
+        q: 'How do I enter my license key?',
+        a: 'Open <strong>FrameGrab › Settings › License</strong>, choose <strong>Enter License Key…</strong>, and paste the key from your Polar receipt email.',
+    },
+    {
+        q: 'How do I move my license to a new Mac?',
+        a: `A license works on up to ${seats} Macs. On the Mac you’re leaving, open <strong>FrameGrab › Settings › License</strong> and choose <strong>Deactivate This Mac</strong>, then enter your key on the new one. If the old Mac is gone, you can free its seat from <a href="${customerPortalUrl}">Polar’s customer portal</a>, or email me and I’ll reset it.`,
+    },
+];
+---
+
+<Article title="Support · FrameGrab" heading="How can I help?" description="Help with FrameGrab: detection, Pick Best, the loupe, GIFs, licenses and moving to a new Mac.">
+    <div class="-mt-2 divide-y divide-hairline border-y border-hairline">
+        {questions.map(({ q, a }) => (
+            <details class="group">
+                <summary class="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {q}
+                    <svg viewBox="0 0 20 20" class="size-4 shrink-0 text-grey transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">
+                        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                    </svg>
+                </summary>
+                <div class="pb-6 text-grey-soft">
+                    <p class="!mt-0" set:html={a} />
+                </div>
+            </details>
+        ))}
+    </div>
+
+    <h2>Still stuck?</h2>
+    <p>Email <SupportEmail /> and tell me what’s happening. Your macOS version and FrameGrab version (in <strong>FrameGrab › About FrameGrab</strong>) help. I usually reply within a couple of business days.</p>
+</Article>

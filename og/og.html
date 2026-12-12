@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The social share image (1200 × 630). Render with `npm run og`, which writes public/og.png.
+     The screenshot comes from src/assets/shots/app-main.png, or its stand-in in shots-temp/. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2"); }
+    @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2"); }
+    @font-face { font-family: "Caveat"; font-weight: 700; src: url("../node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2"); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body { position: relative; background: #0b0a09; color: #e9e1d3; }
+    .glow { position: absolute; left: 470px; top: 20px; width: 900px; height: 640px; background: radial-gradient(ellipse 50% 46% at 50% 50%, rgb(255 179 64 / .2), rgb(255 179 64 / .06) 55%, transparent 75%); }
+    .win { position: absolute; left: 600px; top: 96px; width: 760px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px #2a231c, 0 16px 28px rgb(0 0 0 / .55), 0 40px 100px -20px rgb(0 0 0 / .8); }
+    .win img { display: block; width: 760px; }
+    .word { position: absolute; left: 64px; top: 52px; font: 800 34px "Barlow Condensed"; }
+    .kick { position: absolute; left: 64px; top: 128px; font: 700 13px "JetBrains Mono"; letter-spacing: .2em; color: #ffb340; }
+    h1 { position: absolute; left: 62px; top: 154px; width: 500px; font: 800 72px/0.9 "Barlow Condensed"; letter-spacing: -.01em; }
+    .note { position: absolute; font: 700 34px/1 Caveat; color: #ffb340; transform: rotate(-3deg); }
+    .facts { position: absolute; left: 64px; bottom: 44px; width: 470px; line-height: 1.7; font: 700 13px "JetBrains Mono"; letter-spacing: .08em; color: #b7853a; }
+    svg { position: absolute; inset: 0; }
+    .rebate { position: absolute; left: 0; right: 0; bottom: 0; height: 19px; background: #050403 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='19'%3E%3Crect x='6.5' y='6' width='11' height='7' rx='1.6' fill='%233a2f22'/%3E%3C/svg%3E") repeat-x; }
+</style>
+</head>
+<body>
+    <div class="glow"></div>
+    <div class="win"><img src="SHOT" alt=""></div>
+    <p class="word">FrameGrab</p>
+    <p class="kick">FOR CREATORS WHO FILM THEMSELVES</p>
+    <h1>Drop in a video. Get the frames worth keeping.</h1>
+    <p class="note" style="left: 330px; top: 400px; width: 200px;">the keepers, circled for you</p>
+    <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" stroke="#ffb340" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M470 478 Q620 500 728 412" />
+        <path d="M713.3 414.7 L728 412 L722.3 425.9" />
+    </svg>
+    <p class="facts">ON-DEVICE · ONE-TIME PURCHASE<br>14-DAY FREE TRIAL · MACOS 14+</p>
+    <div class="rebate"></div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+---
+import Article from '../components/Article.astro';
+import Summary from '../components/Summary.astro';
+import SupportEmail from '../components/SupportEmail.astro';
+import { price, seats, trialDays, usd } from '../config';
+---
+
+<Article title="Terms of Use · FrameGrab" heading="Terms of Use" meta="EFFECTIVE DECEMBER 11, 2026" description="The terms for using FrameGrab and buying a license.">
+    <Summary slot="summary">
+        <p class="font-semibold text-mark">The short version: try every feature free for {trialDays} days, then a license is a one-time purchase for up to {seats} Macs. Your videos and stills are always yours.</p>
+        <p class="mt-2 text-grey-soft">Buy through Polar, use it on your own Macs, and if it isn’t right for you, ask for a refund.</p>
+    </Summary>
+
+    <h2>Who we are</h2>
+    <p>FrameGrab is made by Cascadia Digital Inc. ("we", "us"), a company in British Columbia, Canada. By downloading or using FrameGrab, you agree to these terms.</p>
+
+    <h2>The free trial</h2>
+    <p>FrameGrab includes a free {trialDays}-day trial with every feature. After the trial, exporting and saving need a license. Your projects stay on your Mac either way.</p>
+
+    <h2>Your license</h2>
+    <p>A FrameGrab license is a one-time purchase of {usd(price)} (USD, plus any tax Polar applies where you live), or a lower launch price when one is offered. It gives you a personal license key for up to {seats} Macs that you use, and it includes every future update of FrameGrab. There’s no subscription.</p>
+    <p>Please don’t share your license key publicly or with people outside your household. To move it to a new Mac, deactivate it on the old one in FrameGrab’s Settings, or email us and we’ll sort it out.</p>
+
+    <h2>Payment</h2>
+    <p>Purchases are processed by <a href="https://polar.sh">Polar</a>, the merchant of record and seller of FrameGrab. Polar handles payment, tax and receipts, and its <a href="https://polar.sh/legal/terms">terms</a> also apply to your purchase.</p>
+
+    <h2>Refunds</h2>
+    <p>If FrameGrab isn’t right for you, email us and we’ll refund you. See the <a href="/refunds">refund policy</a> for details.</p>
+
+    <h2>Your videos and stills</h2>
+    <p>Your files are yours. FrameGrab only reads the videos you open and writes the files you export, on your Mac. We claim no rights to anything you make with it. You’re responsible for having the right to use the footage you bring to it.</p>
+    <p>FrameGrab never changes your original videos, but no software is perfect. Please keep backups of footage that matters to you, as you would with any app.</p>
+
+    <h2>The app itself</h2>
+    <p>FrameGrab is licensed to you, not sold. You may not resell it, or reverse engineer it except where the law allows. FrameGrab includes open-source components, used under their own licenses.</p>
+
+    <h2>No warranty</h2>
+    <p>FrameGrab is provided "as is". To the extent the law allows, we make no warranties about it, and we’re not liable for indirect or consequential losses, such as lost data or lost profits, from using it. If we are found liable, our total liability is limited to the amount you paid for FrameGrab. Some places don’t allow these limits, so they may not apply to you.</p>
+
+    <h2>Changes</h2>
+    <p>We may update these terms. If we do, we’ll change the effective date above, and the new terms apply from then on. They won’t take away anything you’ve already paid for.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of British Columbia and the federal laws of Canada that apply there.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms? Email <SupportEmail />.</p>
+</Article>

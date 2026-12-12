@@ -1,0 +1,36 @@
+---
+// An app screenshot or still, converted to AVIF and WebP at build time.
+import { getImage } from 'astro:assets';
+import { shot } from '../lib/shots';
+
+interface Props {
+    file: string;           // e.g. "app-main.png"
+    alt: string;
+    eager?: boolean;
+    sizes?: string;
+    class?: string;
+    imgClass?: string;
+    widths?: number[];
+}
+
+const { file, alt, eager = false, sizes = '(min-width: 1280px) 1060px, 92vw', class: className, imgClass = 'app-window', widths = [720, 1080, 1440, 2160, 2880] } = Astro.props;
+const src = shot(file);
+const usable = widths.filter((w) => w <= src.width);
+const build = async (format: 'avif' | 'webp') => (await getImage({ src, widths: usable, format, sizes })).srcSet.attribute;
+const fallback = await getImage({ src, width: Math.min(1440, src.width), format: 'webp' });
+---
+
+<picture class={className}>
+    <source type="image/avif" srcset={await build('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={await build('webp')} sizes={sizes} />
+    <img
+        src={fallback.src}
+        alt={alt}
+        width={src.width}
+        height={src.height}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+        class={imgClass}
+    />
+</picture>
