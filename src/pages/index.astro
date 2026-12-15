@@ -5,10 +5,14 @@ import MarkedShot from '../components/MarkedShot.astro';
 import FilmStrip from '../components/FilmStrip.astro';
 import Sprockets from '../components/Sprockets.astro';
 import { shot, stills } from '../lib/shots';
+import { otherApps } from '../lib/apps';
 import {
     downloadUrl, checkoutUrl, price, launchPrice, launchCode, launchEndsLabel, launchEnds,
     trialDays, seats, minimumMacOS, usd,
 } from '../config';
+
+// Our other Mac app, for the card at the end (from the shared list, see src/lib/apps.ts).
+const siblings = (await otherApps('framegrab')).filter((app) => app.platform === 'Mac');
 
 const strip = stills().slice(0, 6);
 const stillAlt = [
@@ -378,4 +382,27 @@ const faq = [
         </div>
         <p class="mt-6 text-grey-soft">Something else? <a href="/support" class="focus-ring rounded text-paper underline decoration-grey/50 underline-offset-3 hover:decoration-paper">See support</a>.</p>
     </section>
+
+    {/* Our other Mac app */}
+    {siblings.length > 0 && (
+        <section class="mx-auto max-w-3xl px-5 pb-24 sm:px-8" aria-labelledby="sibling-heading">
+            <h2 id="sibling-heading" class="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[0.95] font-extrabold">Also for your Mac</h2>
+            <ul class="mt-6 grid gap-4" role="list">
+                {siblings.map((app) => (
+                    <li>
+                        <a href={app.url} class="focus-ring group flex items-center gap-4 rounded-[12px] bg-table p-5 ring-1 ring-rule/80 transition-colors duration-[120ms] ease-out hover:bg-raised motion-reduce:transition-none sm:gap-5 sm:p-6">
+                            <img src={app.icon} alt="" class="-m-1.5 size-20 shrink-0 sm:size-24" width="96" height="96" loading="lazy" decoding="async" />
+                            <span class="min-w-0">
+                                <span class="block font-display text-[1.75rem] leading-none font-extrabold">{app.name}</span>
+                                <span class="mt-2 block leading-relaxed text-grey-soft group-hover:text-paper">{app.description}</span>
+                            </span>
+                            <svg viewBox="0 0 20 20" class="ml-auto hidden size-5 shrink-0 text-grey transition-transform group-hover:translate-x-1 group-hover:text-paper motion-reduce:transition-none sm:block" aria-hidden="true">
+                                <path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    )}
 </Layout>
